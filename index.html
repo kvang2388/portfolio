@@ -1,56 +1,557 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Code by KVang</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Kanong Vang's software development portfolio, featuring C#, ASP.NET Core, Java and full-stack development projects.">
+    <title>Kanong Vang | Software Developer</title>
+
+    <style>
+        :root {
+            --navy: #172b35;
+            --green: #246b55;
+            --light-green: #b6dfc7;
+            --background: #f4f6f5;
+            --text: #24332e;
+            --muted: #58665f;
+            --border: #dce5df;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background: var(--background);
+            line-height: 1.65;
+        }
+
+        .container {
+            width: min(1120px, 90%);
+            margin: auto;
+        }
+
+        nav {
+            background: var(--navy);
+            padding: 20px 0;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: #d9e5df;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: white;
+        }
+
+        .hero {
+            background: var(--navy);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7vw, 76px);
+            line-height: 1.15;
+            letter-spacing: -3px;
+            margin: 0;
+        }
+
+        .hero h2 {
+            color: var(--light-green);
+            font-size: 27px;
+            font-weight: 500;
+            margin: 12px 0;
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: #d9e5df;
+            font-size: 18px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .button {
+            display: inline-block;
+            border-radius: 8px;
+            background: var(--green);
+            color: white;
+            padding: 11px 20px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .button:hover {
+            background: #194d3d;
+        }
+
+        .button-outline {
+            background: transparent;
+            border: 1px solid #a7beb2;
+            color: inherit;
+        }
+
+        .button-outline:hover {
+            background: var(--green);
+            color: white;
+        }
+
+        .metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-top: 45px;
+        }
+
+        .metric strong {
+            display: block;
+            font-size: 32px;
+            color: var(--light-green);
+        }
+
+        .metric span {
+            color: #d9e5df;
+            font-size: 14px;
+        }
+
+        section {
+            padding: 55px 0;
+        }
+
+        .section-title {
+            font-size: 30px;
+            margin: 0 0 28px;
+            letter-spacing: -0.6px;
+        }
+
+        .project-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 24px;
+        }
+
+        .project-card h3 {
+            margin-top: 0;
+            font-size: 24px;
+        }
+
+        .featured {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .project-image {
+            width: 100%;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            display: block;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 20px 0;
+        }
+
+        .tag {
+            background: #e8f1eb;
+            color: #24573f;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .skill-card,
+        .education-card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .skill-card h3,
+        .education-card h3 {
+            margin-top: 0;
+        }
+
+        .education-card {
+            margin-bottom: 16px;
+        }
+
+        .muted {
+            color: var(--muted);
+        }
+
+        .contact {
+            background: var(--navy);
+            color: white;
+        }
+
+        .contact p {
+            color: #d9e5df;
+        }
+
+        footer {
+            background: var(--navy);
+            color: #d9e5df;
+            padding: 20px;
+            text-align: center;
+            font-size: 13px;
+            border-top: 1px solid #38504a;
+        }
+
+        a:focus-visible {
+            outline: 3px solid #d3ab55;
+            outline-offset: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .featured,
+            .skill-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 55px 0;
+            }
+
+            .metrics {
+                gap: 25px;
+            }
+
+            .nav-links {
+                gap: 14px;
+            }
+
+            .project-card {
+                padding: 20px;
+            }
+        }
+    </style>
 </head>
+
 <body>
-    <header>
-        <h1>Kanong Vang</h1>
-        <nav>
-            <a href="#about">About</a>
+
+<nav>
+    <div class="container navigation">
+        <a class="brand" href="#">Kanong Vang</a>
+
+        <div class="nav-links">
             <a href="#projects">Projects</a>
+            <a href="#skills">Skills</a>
+            <a href="#education">Education</a>
             <a href="#contact">Contact</a>
-        </nav>
-    </header>
-
-    <section id="about">
-        <h2>About Me</h2>
-        <p>Hi! I'm Kanong, a Computer Science student pursuing my B.Sc. I specialize in web development and software projects using C#, .NET, Java, JavaScript, HTML, and CSS. I am passionate about creating clean, intuitive applications that solve real-world problems.</p>
-    </section>
-
-<section id="projects">
-    <h2>Projects</h2>
-    <div class="project-list">
-        <div class="project">
-            <h3>Pet Adoption Portal</h3>
-            <p>A full-stack ASP.NET application with models, services, controllers, and database integration for managing pet adoptions.</p>
-            <a href="#">View Project</a>
-        </div>
-        <div class="project">
-            <h3>Java Calculator App</h3>
-            <p>A simple Java application built for class projects that performs arithmetic operations with a clean graphical interface.</p>
-            <a href="#">View Project</a>
-        </div>
-        <div class="project">
-            <h3>Web Design Demo</h3>
-            <p>A front-end web design project using HTML, CSS, and JavaScript demonstrating responsive layouts, forms, and interactive elements.</p>
-            <a href="#">View Project</a>
         </div>
     </div>
-</section>
+</nav>
 
-    <section id="contact">
-        <h2>Contact</h2>
-        <p>Email: <a href="mailto:kvang2388@gmail.com">kvang2388@gmail.com</a></p>
-        <p>GitHub: <a href="https://github.com/kvang">github.com/kvang2388</a></p>
-        <p>LinkedIn: <a href="https://linkedin.com/in/kvang2388">linkedin.com/in/kvang2388</a></p>
+<header class="hero">
+    <div class="container">
+        <h1>Kanong Vang</h1>
+        <h2>Software Developer</h2>
+
+        <p>
+            Software Development honors graduate and Computer
+            Science student based in Holmen, Wisconsin.
+            I enjoy building practical, database-driven
+            applications and expanding my skills in software
+            engineering and full-stack development.
+        </p>
+
+        <div class="buttons">
+            <a class="button" href="#projects">Explore My Work</a>
+
+            <a class="button button-outline"
+               href="https://github.com/kvang2388">
+                GitHub
+            </a>
+        </div>
+
+        <div class="metrics">
+            <div class="metric">
+                <strong>3.97</strong>
+                <span>Graduation GPA</span>
+            </div>
+
+            <div class="metric">
+                <strong>4</strong>
+                <span>President's List semesters</span>
+            </div>
+
+            <div class="metric">
+                <strong>10</strong>
+                <span>Passing WildTrack tests</span>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title">Software Development Projects</h2>
+
+            <article class="project-card featured">
+                <div>
+                    <p class="muted">Featured Project</p>
+
+                    <h3>WildTrack</h3>
+
+                    <p>
+                        A full-stack wildlife camera monitoring
+                        and event simulation application developed
+                        with C# and ASP.NET Core MVC.
+                    </p>
+
+                    <ul>
+                        <li>Camera monitoring and CRUD operations</li>
+                        <li>Searchable wildlife capture gallery</li>
+                        <li>Simulated camera activity and battery tracking</li>
+                        <li>REST API endpoints returning JSON</li>
+                        <li>10 passing automated test cases</li>
+                    </ul>
+
+                    <div class="tags">
+                        <span class="tag">C#</span>
+                        <span class="tag">ASP.NET Core</span>
+                        <span class="tag">EF Core</span>
+                        <span class="tag">SQLite</span>
+                        <span class="tag">xUnit</span>
+                    </div>
+
+                    <a class="button"
+                       href="https://github.com/kvang2388/WildTrack-Public">
+                        View Source Code
+                    </a>
+
+                    <p class="muted">
+                        Independent, AI-assisted portfolio project
+                        using simulated data and AI-generated imagery.
+                    </p>
+                </div>
+
+                <div>
+                    <img class="project-image"
+                         src="https://raw.githubusercontent.com/kvang2388/WildTrack-Public/HEAD/screenshots/dashboard.png"
+                         alt="WildTrack camera monitoring dashboard">
+
+                    <br>
+
+                    <img class="project-image"
+                         src="https://raw.githubusercontent.com/kvang2388/WildTrack-Public/HEAD/screenshots/captures.png"
+                         alt="WildTrack searchable wildlife capture gallery"
+                         loading="lazy">
+                </div>
+            </article>
+
+            <article class="project-card">
+                <p class="muted">Academic Team Capstone</p>
+
+                <h3>Happenings — Social Event Finder</h3>
+
+                <p>
+                    A full-stack event discovery platform
+                    supporting user authentication, event management
+                    and personalized recommendations.
+                </p>
+
+                <div class="tags">
+                    <span class="tag">Java</span>
+                    <span class="tag">Spring Boot</span>
+                    <span class="tag">MySQL</span>
+                    <span class="tag">REST APIs</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">Docker</span>
+                </div>
+
+                <p class="muted">
+                    Completed May 2026 as part of my Software
+                    Development degree.
+                </p>
+            </article>
+        </div>
     </section>
 
-    <footer>
-        <p>&copy; 2025 Kanong Vang</p>
-    </footer>
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+
+            <div class="skill-grid">
+                <div class="skill-card">
+                    <h3>Programming</h3>
+                    <p>C#, Java, JavaScript, SQL, HTML, CSS</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Frameworks</h3>
+                    <p>ASP.NET Core, MVC, Spring Boot,
+                       Entity Framework Core, Bootstrap</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Database Development</h3>
+                    <p>SQLite, MySQL, relational database design,
+                       SQL queries, normalization</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Backend Development</h3>
+                    <p>REST APIs, CRUD operations, authentication,
+                       object-oriented programming</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Software Quality</h3>
+                    <p>xUnit, unit testing, integration testing,
+                       input validation, debugging</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Development Tools</h3>
+                    <p>Git, GitHub, Visual Studio,
+                       Visual Studio Code, Docker</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="container">
+            <h2 class="section-title">Education & Credentials</h2>
+
+            <div class="education-card">
+                <h3>Western Governors University</h3>
+
+                <strong>Bachelor of Science in Computer Science</strong>
+
+                <p class="muted">
+                    September 2026 – Present | Expected 2028
+                </p>
+            </div>
+
+            <div class="education-card">
+                <h3>Chippewa Valley Technical College</h3>
+
+                <strong>
+                    Associate of Applied Science — Software Development
+                </strong>
+
+                <p>Graduated May 2026 with Honors</p>
+
+                <ul>
+                    <li>GPA: 3.97/4.00</li>
+                    <li>President's List — all four semesters</li>
+                    <li>IT Java Programmer Certificate</li>
+                    <li>IT Database Specialist Certificate</li>
+                    <li>IT Software Development Specialist Technical Diploma</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+
+            <p>
+                My professional background in billing, business
+                operations and data management complements my
+                technical education. I bring an analytical approach
+                to problem-solving, attention to detail, and a
+                commitment to continuous learning.
+            </p>
+
+            <p>
+                I'm interested in software engineering opportunities
+                where I can contribute to meaningful projects,
+                collaborate with experienced developers, and
+                continue expanding my technical abilities.
+            </p>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">Let's Connect</h2>
+
+            <p>
+                I'm open to junior software development opportunities
+                and professional connections.
+            </p>
+
+            <div class="buttons">
+                <a class="button"
+                   href="mailto:kvang2388@gmail.com">
+                    Email Me
+                </a>
+
+                <a class="button button-outline"
+                   href="https://linkedin.com/in/kvang2388">
+                    LinkedIn
+                </a>
+
+                <a class="button button-outline"
+                   href="https://github.com/kvang2388">
+                    GitHub
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    &copy; 2026 Kanong Vang | Software Development Portfolio
+</footer>
+
 </body>
 </html>
