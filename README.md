@@ -1,65 +1,43 @@
-Kanong Vang – Software Developer Portfolio
 
-Software Development graduate focused on full-stack web applications using Java, Spring Boot, SQL, and JavaScript.
+# Kanong Vang | Software Developer
 
-This portfolio showcases projects built during my academic program and independent development work, including frontend design, backend integration, and database-driven applications.
+Software Development honors graduate and Computer
+Science student based in Holmen, Wisconsin.
 
-🚀 Featured Project
-🎉 Happenings – Social Event Planner
+## Portfolio Website
 
-A full-stack social event platform designed to allow users to create, browse, and receive personalized event recommendations based on user behavior and preferences.
+https://kvang2388.github.io/portfolio/
 
-Key Features:
+## Featured Project: WildTrack
 
-Secure user authentication with JWT and password encryption (BCrypt)
-Create, view, and manage events stored in a relational database
-Category-based event recommendation system using saved user preferences
-Real-time frontend and backend integration using REST APIs
-Fully database-driven system with no mock or static data
-End-to-end workflow: login → events → save events → recommendations
+Independent wildlife camera management and event
+simulation application.
 
-System Architecture:
+- C# and ASP.NET Core MVC
+- Entity Framework Core and SQLite
+- Camera monitoring dashboard
+- Searchable wildlife capture gallery
+- Simulated camera activity
+- REST API endpoints
+- 10 passing automated tests
 
-Backend: Java Spring Boot (REST API)
-Frontend: HTML, CSS, JavaScript (fetch API integration)
-Database: MySQL (relational schema with foreign keys)
-ORM: Hibernate / JPA
-Deployment: Render (Dockerized Spring Boot application)
+[View WildTrack source code](https://github.com/kvang2388/WildTrack-Public)
 
-Database Design:
+## Academic Capstone
 
-Users table (authentication + profile data)
-Events table (event details + ownership)
-Categories table (event classification)
-Saved Events table (user preferences tracking)
+Happenings — Social Event Finder
 
-My Role:
+Full-stack event discovery platform developed
+collaboratively using Java, Spring Boot, MySQL
+and JavaScript.
 
-Full integration and testing lead
-Built event system APIs and ensured production stability
-Implemented recommendation logic based on user activity
-Verified database integrity and end-to-end system flow
+## Education
 
-Tech Stack:
-Java, Spring Boot, MySQL, Hibernate/JPA, REST APIs, JWT, BCrypt, HTML, CSS, JavaScript, Git, Render
-🛠️ Technical Skills
+- BS Computer Science, Western Governors University — In progress
+- AAS Software Development, Chippewa Valley Technical College
+- Graduated with Honors, GPA: 3.97/4.00
+- President's List — All four semesters
 
-Languages: Java, C#, JavaScript, SQL, HTML5, CSS3
-Frameworks: Spring Boot (capstone), ASP.NET MVC
-Databases: MySQL, SQLite
-Web Development: REST APIs, responsive design, frontend/backend integration
-Tools: Git, GitHub, VS Code, IntelliJ IDEA
-Concepts: OOP, MVC, database design, debugging, API integration
+## Connect
 
-📌 About Me
-
-I am a Software Development graduate from Chippewa Valley Technical College (CVTC) with hands-on experience building full-stack applications and working with database-driven systems.
-
-Currently continuing education toward a Bachelor of Science in Computer Science at Western Governors University (WGU) while actively seeking entry-level software development roles.
-
-📫 Contact
-
-📧 Email: kvang2388@gmail.com
-
-📍 Location: Holmen, WI
-💼 Open to: Software Developer / Backend Developer / Full Stack Developer roles
+- LinkedIn: https://linkedin.com/in/kvang2388
