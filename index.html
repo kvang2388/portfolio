@@ -4,7 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Kanong Vang's software development portfolio, featuring C#, ASP.NET Core, Java and full-stack development projects.">
+    <meta name="description" content="Kanong Vang's software development portfolio, featuring C#, ASP.NET Core, Java, Spring Boot, and full-stack development projects.">
+
     <title>Kanong Vang | Software Developer</title>
 
     <style>
@@ -188,6 +189,12 @@
             display: block;
         }
 
+        .project-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
         .tags {
             display: flex;
             flex-wrap: wrap;
@@ -275,26 +282,44 @@
                 padding: 20px;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+        }
     </style>
 </head>
 
 <body>
 
+<!-- =========================
+     NAVIGATION
+========================== -->
+
 <nav>
     <div class="container navigation">
+
         <a class="brand" href="#">Kanong Vang</a>
 
         <div class="nav-links">
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
             <a href="#education">Education</a>
+            <a href="#about">About</a>
             <a href="#contact">Contact</a>
         </div>
+
     </div>
 </nav>
 
+<!-- =========================
+     HERO
+========================== -->
+
 <header class="hero">
     <div class="container">
+
         <h1>Kanong Vang</h1>
         <h2>Software Developer</h2>
 
@@ -307,15 +332,25 @@
         </p>
 
         <div class="buttons">
-            <a class="button" href="#projects">Explore My Work</a>
+
+            <a class="button" href="#projects">
+                Explore My Work
+            </a>
 
             <a class="button button-outline"
                href="https://github.com/kvang2388">
                 GitHub
             </a>
+
+            <a class="button button-outline"
+               href="https://linkedin.com/in/kvang2388">
+                LinkedIn
+            </a>
+
         </div>
 
         <div class="metrics">
+
             <div class="metric">
                 <strong>3.97</strong>
                 <span>Graduation GPA</span>
@@ -330,26 +365,41 @@
                 <strong>10</strong>
                 <span>Passing WildTrack tests</span>
             </div>
+
         </div>
+
     </div>
 </header>
 
 <main>
 
+    <!-- =========================
+         PROJECTS
+    ========================== -->
+
     <section id="projects">
         <div class="container">
-            <h2 class="section-title">Software Development Projects</h2>
+
+            <h2 class="section-title">
+                Software Development Projects
+            </h2>
+
+            <!-- WILDTRACK -->
 
             <article class="project-card featured">
+
                 <div>
-                    <p class="muted">Featured Project</p>
+
+                    <p class="muted">
+                        Featured Independent Project
+                    </p>
 
                     <h3>WildTrack</h3>
 
                     <p>
-                        A full-stack wildlife camera monitoring
-                        and event simulation application developed
-                        with C# and ASP.NET Core MVC.
+                        A full-stack wildlife camera management,
+                        monitoring, and event simulation application
+                        developed with C# and ASP.NET Core MVC.
                     </p>
 
                     <ul>
@@ -357,14 +407,16 @@
                         <li>Searchable wildlife capture gallery</li>
                         <li>Simulated camera activity and battery tracking</li>
                         <li>REST API endpoints returning JSON</li>
+                        <li>Relational database management</li>
                         <li>10 passing automated test cases</li>
                     </ul>
 
                     <div class="tags">
                         <span class="tag">C#</span>
-                        <span class="tag">ASP.NET Core</span>
+                        <span class="tag">ASP.NET Core MVC</span>
                         <span class="tag">EF Core</span>
                         <span class="tag">SQLite</span>
+                        <span class="tag">REST APIs</span>
                         <span class="tag">xUnit</span>
                     </div>
 
@@ -377,115 +429,239 @@
                         Independent, AI-assisted portfolio project
                         using simulated data and AI-generated imagery.
                     </p>
+
                 </div>
+
+                <div class="project-gallery">
+
+                    <a href="https://raw.githubusercontent.com/kvang2388/WildTrack-Public/HEAD/screenshots/dashboard.png">
+
+                        <img class="project-image"
+                             src="https://raw.githubusercontent.com/kvang2388/WildTrack-Public/HEAD/screenshots/dashboard.png"
+                             alt="WildTrack camera monitoring dashboard"
+                             loading="lazy">
+
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/kvang2388/WildTrack-Public/HEAD/screenshots/captures.png">
+
+                        <img class="project-image"
+                             src="https://raw.githubusercontent.com/kvang2388/WildTrack-Public/HEAD/screenshots/captures.png"
+                             alt="WildTrack searchable wildlife capture gallery"
+                             loading="lazy">
+
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- HAPPENINGS -->
+
+            <article class="project-card featured">
 
                 <div>
-                    <img class="project-image"
-                         src="https://raw.githubusercontent.com/kvang2388/WildTrack-Public/HEAD/screenshots/dashboard.png"
-                         alt="WildTrack camera monitoring dashboard">
 
-                    <br>
+                    <p class="muted">
+                        Academic Capstone &amp; Portfolio Enhancement
+                    </p>
 
-                    <img class="project-image"
-                         src="https://raw.githubusercontent.com/kvang2388/WildTrack-Public/HEAD/screenshots/captures.png"
-                         alt="WildTrack searchable wildlife capture gallery"
-                         loading="lazy">
+                    <h3>Happenings — Local Event Finder</h3>
+
+                    <p>
+                        A full-stack community event discovery and
+                        management application originally developed
+                        as a collaborative academic capstone and
+                        further enhanced for my professional portfolio.
+                    </p>
+
+                    <ul>
+                        <li>User registration and JWT authentication</li>
+                        <li>Role-based authorization</li>
+                        <li>Event creation and management</li>
+                        <li>Personalized event recommendations</li>
+                        <li>Saved events and user invitations</li>
+                        <li>Scheduled event reminders</li>
+                        <li>REST APIs and relational database design</li>
+                        <li>Docker containerization</li>
+                    </ul>
+
+                    <div class="tags">
+                        <span class="tag">Java 21</span>
+                        <span class="tag">Spring Boot</span>
+                        <span class="tag">Spring Security</span>
+                        <span class="tag">MySQL</span>
+                        <span class="tag">JWT</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Thymeleaf</span>
+                        <span class="tag">Docker</span>
+                    </div>
+
+                    <a class="button"
+                       href="https://github.com/kvang2388/happenings">
+                        View Source Code
+                    </a>
+
+                    <p class="muted">
+                        Academic team capstone completed in May 2026,
+                        with subsequent portfolio enhancements to
+                        the user interface, authentication,
+                        authorization, database configuration,
+                        and notification services.
+                    </p>
+
                 </div>
+
+                <div class="project-gallery">
+
+                    <a href="https://raw.githubusercontent.com/kvang2388/happenings/main/docs/screenshots/home.png">
+
+                        <img class="project-image"
+                             src="https://raw.githubusercontent.com/kvang2388/happenings/main/docs/screenshots/home.png"
+                             alt="Happenings event discovery homepage"
+                             loading="lazy">
+
+                    </a>
+
+                    <a href="https://raw.githubusercontent.com/kvang2388/happenings/main/docs/screenshots/dashboard.png">
+
+                        <img class="project-image"
+                             src="https://raw.githubusercontent.com/kvang2388/happenings/main/docs/screenshots/dashboard.png"
+                             alt="Happenings personalized event dashboard"
+                             loading="lazy">
+
+                    </a>
+
+                </div>
+
             </article>
 
-            <article class="project-card">
-                <p class="muted">Academic Team Capstone</p>
-
-                <h3>Happenings — Social Event Finder</h3>
-
-                <p>
-                    A full-stack event discovery platform
-                    supporting user authentication, event management
-                    and personalized recommendations.
-                </p>
-
-                <div class="tags">
-                    <span class="tag">Java</span>
-                    <span class="tag">Spring Boot</span>
-                    <span class="tag">MySQL</span>
-                    <span class="tag">REST APIs</span>
-                    <span class="tag">JavaScript</span>
-                    <span class="tag">Docker</span>
-                </div>
-
-                <p class="muted">
-                    Completed May 2026 as part of my Software
-                    Development degree.
-                </p>
-            </article>
         </div>
     </section>
+
+    <!-- =========================
+         TECHNICAL SKILLS
+    ========================== -->
 
     <section id="skills">
         <div class="container">
+
             <h2 class="section-title">Technical Skills</h2>
 
             <div class="skill-grid">
+
                 <div class="skill-card">
-                    <h3>Programming</h3>
-                    <p>C#, Java, JavaScript, SQL, HTML, CSS</p>
+
+                    <h3>Programming Languages</h3>
+
+                    <p>
+                        C#, Java, JavaScript, SQL, HTML, CSS
+                    </p>
+
                 </div>
 
                 <div class="skill-card">
-                    <h3>Frameworks</h3>
-                    <p>ASP.NET Core, MVC, Spring Boot,
-                       Entity Framework Core, Bootstrap</p>
+
+                    <h3>Frameworks &amp; Libraries</h3>
+
+                    <p>
+                        ASP.NET Core MVC, Spring Boot,
+                        Spring Security, Entity Framework Core,
+                        Spring Data JPA, Hibernate,
+                        Thymeleaf, Bootstrap
+                    </p>
+
                 </div>
 
                 <div class="skill-card">
+
                     <h3>Database Development</h3>
-                    <p>SQLite, MySQL, relational database design,
-                       SQL queries, normalization</p>
+
+                    <p>
+                        MySQL, SQLite, relational database design,
+                        SQL queries, normalization, database
+                        constraints and relationships
+                    </p>
+
                 </div>
 
                 <div class="skill-card">
+
                     <h3>Backend Development</h3>
-                    <p>REST APIs, CRUD operations, authentication,
-                       object-oriented programming</p>
+
+                    <p>
+                        REST APIs, CRUD operations,
+                        JWT authentication, role-based authorization,
+                        object-oriented programming, MVC architecture
+                    </p>
+
                 </div>
 
                 <div class="skill-card">
+
                     <h3>Software Quality</h3>
-                    <p>xUnit, unit testing, integration testing,
-                       input validation, debugging</p>
+
+                    <p>
+                        xUnit, unit testing, integration testing,
+                        input validation, exception handling,
+                        debugging and Git version control
+                    </p>
+
                 </div>
 
                 <div class="skill-card">
+
                     <h3>Development Tools</h3>
-                    <p>Git, GitHub, Visual Studio,
-                       Visual Studio Code, Docker</p>
+
+                    <p>
+                        Git, GitHub, Visual Studio,
+                        Visual Studio Code, IntelliJ IDEA,
+                        Maven, Docker, MySQL Workbench
+                    </p>
+
                 </div>
+
             </div>
+
         </div>
     </section>
 
+    <!-- =========================
+         EDUCATION
+    ========================== -->
+
     <section id="education">
         <div class="container">
-            <h2 class="section-title">Education & Credentials</h2>
+
+            <h2 class="section-title">
+                Education &amp; Credentials
+            </h2>
 
             <div class="education-card">
+
                 <h3>Western Governors University</h3>
 
-                <strong>Bachelor of Science in Computer Science</strong>
+                <strong>
+                    Bachelor of Science in Computer Science
+                </strong>
 
                 <p class="muted">
                     September 2026 – Present | Expected 2028
                 </p>
+
             </div>
 
             <div class="education-card">
+
                 <h3>Chippewa Valley Technical College</h3>
 
                 <strong>
                     Associate of Applied Science — Software Development
                 </strong>
 
-                <p>Graduated May 2026 with Honors</p>
+                <p>
+                    Graduated May 2026 with Honors
+                </p>
 
                 <ul>
                     <li>GPA: 3.97/4.00</li>
@@ -494,20 +670,41 @@
                     <li>IT Database Specialist Certificate</li>
                     <li>IT Software Development Specialist Technical Diploma</li>
                 </ul>
+
             </div>
+
         </div>
     </section>
 
+    <!-- =========================
+         ABOUT ME
+    ========================== -->
+
     <section id="about">
         <div class="container">
+
             <h2 class="section-title">About Me</h2>
 
             <p>
                 My professional background in billing, business
-                operations and data management complements my
+                operations, and data management complements my
                 technical education. I bring an analytical approach
-                to problem-solving, attention to detail, and a
-                commitment to continuous learning.
+                to problem-solving, attention to detail, accuracy,
+                and a commitment to continuous learning.
+            </p>
+
+            <p>
+                Through my academic and independent development
+                projects, I have gained hands-on experience with
+                object-oriented programming, relational databases,
+                REST API development, application security,
+                software testing, and full-stack development.
+            </p>
+
+            <p>
+                I'm currently pursuing a Bachelor of Science in
+                Computer Science while continuing to develop my
+                technical skills through practical software projects.
             </p>
 
             <p>
@@ -516,11 +713,17 @@
                 collaborate with experienced developers, and
                 continue expanding my technical abilities.
             </p>
+
         </div>
     </section>
 
+    <!-- =========================
+         CONTACT
+    ========================== -->
+
     <section class="contact" id="contact">
         <div class="container">
+
             <h2 class="section-title">Let's Connect</h2>
 
             <p>
@@ -529,6 +732,7 @@
             </p>
 
             <div class="buttons">
+
                 <a class="button"
                    href="mailto:kvang2388@gmail.com">
                     Email Me
@@ -543,11 +747,17 @@
                    href="https://github.com/kvang2388">
                     GitHub
                 </a>
+
             </div>
+
         </div>
     </section>
 
 </main>
+
+<!-- =========================
+     FOOTER
+========================== -->
 
 <footer>
     &copy; 2026 Kanong Vang | Software Development Portfolio
