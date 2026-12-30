@@ -1,5 +1,5 @@
 
-# Kanong Vang | Software Developer
+# Kara Vang | Software Developer
 
 Software Development honors graduate and Computer Science student based in Holmen, Wisconsin, with experience building full-stack, database-driven web applications.
 
